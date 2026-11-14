@@ -1,0 +1,20 @@
+/* JSON 对比：分区标签与编辑井 */
+
+#json-compare-panel .compare-side h3 {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-3);
+  height: 22px;
+  line-height: 22px;
+  margin: 0 0 8px;
+}
+
+#json-compare-panel .compare-side textarea {
+  background: var(--surface-inset);
+  min-height: 300px;
+}
+
+#json-compare-panel .tabs { margin-top: 4px; }
+#json-compare-panel #cmp-output { margin-top: 4px; }

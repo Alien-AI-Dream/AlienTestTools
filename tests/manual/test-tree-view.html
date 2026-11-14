@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.json-tree { font-family: monospace; margin: 0; padding: 0; }
+.json-toggle { cursor: pointer; color: #6c7086; user-select: none; display: inline-block; width: 20px; }
+.json-toggle:hover { color: #89b4fa; }
+.json-line { display: block; padding: 2px 0; }
+.json-key { color: #89b4fa; }
+.json-string { color: #a6e3a1; }
+.json-number { color: #fab387; }
+.json-boolean { color: #f38ba8; }
+.json-null { color: #6c7086; font-style: italic; }
+.json-bracket { color: #6c7086; font-weight: bold; }
+.json-collapsed { display: none; }
+</style>
+</head>
+<body>
+<div id="output"></div>
+<script>
+const testJson = {"user":{"name":"Alice","age":30},"items":[{"id":1},{"id":2}]};
+
+function createJsonTree(obj, level = 0) {
+  const container = document.createElement('div');
+  container.className = 'json-tree';
+  
+  if (obj === null) {
+    container.innerHTML = '<span class="json-null">null</span>';
+    return container;
+  }
+  
+  if (typeof obj !== 'object') {
+    const valueClass = typeof obj === 'string' ? 'json-string' :
+                      typeof obj === 'number' ? 'json-number' :
+                      typeof obj === 'boolean' ? 'json-boolean' : '';
+    const displayValue = typeof obj === 'string' ? `"${obj}"` : String(obj);
+    container.innerHTML = `<span class="${valueClass}">${displayValue}</span>`;
+    return container;
+  }
+  
+  const isArray = Array.isArray(obj);
+  const entries = Object.entries(obj);
+  
+  if (entries.length === 0) {
+    container.innerHTML = `<span class="json-bracket">${isArray ? '[]' : '{}'}</span>`;
+    return container;
+  }
+  
+  const id = 'collapse-' + Math.random().toString(36).substr(2, 9);
+  const toggle = document.createElement('span');
+  toggle.className = 'json-toggle';
+  toggle.textContent = '▼';
+  toggle.onclick = () => {
+    const content = document.getElementById(id);
+    if (content.classList.contains('json-collapsed')) {
+      content.classList.remove('json-collapsed');
+      toggle.textContent = '▼';
+    } else {
+      content.classList.add('json-collapsed');
+      toggle.textContent = '▶';
+    }
+  };
+  
+  container.appendChild(toggle);
+  container.appendChild(document.createTextNode(' '));
+  
+  const openBracket = document.createElement('span');
+  openBracket.className = 'json-bracket';
+  openBracket.textContent = isArray ? '[' : '{';
+  container.appendChild(openBracket);
+  
+  const content = document.createElement('div');
+  content.id = id;
+  content.style.marginLeft = '20px';
+  
+  entries.forEach(([key, value], index) => {
+    const line = document.createElement('div');
+    line.className = 'json-line';
+    
+    if (!isArray) {
+      const keySpan = document.createElement('span');
+      keySpan.className = 'json-key';
+      keySpan.textContent = `"${key}"`;
+      line.appendChild(keySpan);
+      line.appendChild(document.createTextNode(': '));
+    }
+    
+    line.appendChild(createJsonTree(value, level + 1));
+    
+    if (index < entries.length - 1) {
+      line.appendChild(document.createTextNode(','));
+    }
+    
+    content.appendChild(line);
+  });
+  
+  container.appendChild(content);
+  
+  const closeBracket = document.createElement('span');
+  closeBracket.className = 'json-bracket';
+  closeBracket.textContent = isArray ? ']' : '}';
+  container.appendChild(closeBracket);
+  
+  return container;
+}
+
+document.getElementById('output').appendChild(createJsonTree(testJson));
+console.log('Tree view test loaded');
+</script>
+</body>
+</html>

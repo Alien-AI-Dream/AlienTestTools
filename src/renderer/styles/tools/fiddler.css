@@ -1,0 +1,250 @@
+/* Fiddler：布局与组件（从内嵌样式抽取并令牌化） */
+
+.fiddler-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: var(--text-1);
+}
+
+.fiddler-toolbar { flex-wrap: wrap; }
+.fiddler-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.fiddler-toolbar-actions button { margin: 0; }
+
+.fiddler-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(320px, 1.3fr);
+  gap: 18px;
+}
+
+.fiddler-panel {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fiddler-panel h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-2);
+}
+
+.rules-list,
+.logs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 340px;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+.rule-item,
+.log-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border-1);
+  border-radius: var(--radius-m);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+.rule-item { cursor: pointer; }
+.rule-item:hover,
+.log-item:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-2);
+  border-color: var(--border-2);
+}
+
+.rule-header,
+.log-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.rule-header strong,
+.log-header strong { font-size: 13px; color: var(--text-1); }
+
+.rule-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  background: rgba(var(--accent-rgb), 0.14);
+  color: var(--accent);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+}
+.badge.disabled {
+  background: rgba(var(--border-rgb), 0.12);
+  color: var(--text-3);
+  border-color: var(--border-1);
+}
+
+.rule-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rule-actions button,
+.fiddler-form button,
+.test-btn { margin: 0; }
+.rule-actions button { padding: 5px 10px; font-size: 12px; }
+
+.fiddler-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fiddler-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.fiddler-form input,
+.fiddler-form select,
+.fiddler-form textarea {
+  width: 100%;
+  background: var(--surface-inset);
+  color: var(--text-1);
+  border: 1px solid var(--border-1);
+  border-radius: var(--radius-s);
+  padding: 8px 10px;
+  font: inherit;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.fiddler-form input:hover,
+.fiddler-form select:hover,
+.fiddler-form textarea:hover { border-color: var(--border-2); }
+.fiddler-form input:focus,
+.fiddler-form select:focus,
+.fiddler-form textarea:focus {
+  outline: none;
+  border-color: var(--border-accent);
+  box-shadow: var(--focus-ring);
+}
+.fiddler-form textarea {
+  min-height: 110px;
+  resize: vertical;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.fiddler-form .row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.test-request-box {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.test-request-box input {
+  flex: 1;
+  background: var(--surface-inset);
+  color: var(--text-1);
+  border: 1px solid var(--border-1);
+  border-radius: var(--radius-s);
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.test-request-box input:focus {
+  outline: none;
+  border-color: var(--border-accent);
+  box-shadow: var(--focus-ring);
+}
+
+.test-output {
+  min-height: 140px;
+  background: var(--surface-inset);
+  border: 1px solid var(--border-1);
+  border-radius: var(--radius-m);
+  padding: 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.fiddler-tool .empty-state {
+  color: var(--text-3);
+  font-size: 13px;
+  padding: 16px 0;
+}
+
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(var(--success-rgb), 0.14);
+  color: var(--success);
+  border: 1px solid rgba(var(--success-rgb), 0.25);
+}
+.status-indicator.error {
+  background: rgba(var(--danger-rgb), 0.14);
+  color: var(--danger);
+  border-color: rgba(var(--danger-rgb), 0.25);
+}
+
+.log-item > div {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-2);
+  word-break: break-all;
+}
+.log-item .log-header { font-family: var(--font-body); }
+.log-mock { font-size: 12px; color: var(--text-3); }
+
+/* 录制中：呼吸状态点 */
+#toggleRecordingBtn:not(.secondary)::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  margin-right: 7px;
+  vertical-align: 1px;
+  animation: pulse-dot 2s var(--ease-out) infinite;
+}
+
+@media (max-width: 980px) {
+  .fiddler-grid { grid-template-columns: 1fr; }
+}

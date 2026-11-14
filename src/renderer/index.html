@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlienTestTools</title>
+  <script>
+    // 首帧前应用已保存主题，避免浅色用户看到暗色闪烁
+    try {
+      var t = localStorage.getItem('app-theme');
+      if (t === 'light' || t === 'cyberpunk' || t === 'deep-space') {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+    } catch (e) { /* localStorage 不可用时使用默认主题 */ }
+  </script>
+  <link rel="stylesheet" href="styles/fonts.css" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/shell.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/tools/json-formatter.css" />
+  <link rel="stylesheet" href="styles/tools/json-compare.css" />
+  <link rel="stylesheet" href="styles/tools/string-compare.css" />
+  <link rel="stylesheet" href="styles/tools/request.css" />
+  <link rel="stylesheet" href="styles/tools/fiddler.css" />
+  <link rel="stylesheet" href="styles/tools/record-test.css" />
+  <link rel="stylesheet" href="styles/tools/settings.css" />
+</head>
+<body>
+  <div id="app">
+    <nav id="sidebar">
+      <div class="sidebar-header">
+        <svg class="logo-mark" width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path class="logo-head" d="M12 2C7.2 2 4 5.8 4 10.2 4 14.8 8 19.4 12 22c4-2.6 8-7.2 8-11.8C20 5.8 16.8 2 12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <ellipse class="logo-eye" cx="8.7" cy="11" rx="1.9" ry="2.5" transform="rotate(-18 8.7 11)"/>
+          <ellipse class="logo-eye" cx="15.3" cy="11" rx="1.9" ry="2.5" transform="rotate(18 15.3 11)"/>
+        </svg>
+        <div class="brand-text">
+          <span class="app-title">ALIEN TEST TOOLS</span>
+          <span class="app-subtitle">MISSION CONSOLE</span>
+        </div>
+      </div>
+      <ul id="tool-list" role="navigation">
+        <li class="nav-group-label">数据 · DATA</li>
+        <li data-tool="json-formatter" class="active" tabindex="0" aria-current="true">
+          <span class="icon"><svg class="svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/></svg></span>
+          <span class="label">JSON 格式化</span>
+        </li>
+        <li data-tool="json-compare" tabindex="0">
+          <span class="icon"><svg class="svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M12 6h5a2 2 0 0 1 2 2v7"/><path d="M12 18H7a2 2 0 0 1-2-2V9"/></svg></span>
+          <span class="label">JSON 对比</span>
+        </li>
+        <li data-tool="string-compare" tabindex="0">
+          <span class="icon"><svg class="svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg></span>
+          <span class="label">String 对比</span>
+        </li>
+        <li class="nav-group-label">网络 · NETWORK</li>
+        <li data-tool="request" tabindex="0">
+          <span class="icon"><svg class="svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><line x1="2" y1="12" x2="22" y2="12"/></svg></span>
+          <span class="label">Request</span>
+        </li>
+        <li data-tool="fiddler" tabindex="0">
+          <span class="icon"><svg class="svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"/></svg></span>
+          <span class="label">Fiddler</span>
+        </li>
+        <li class="nav-group-label">自动化 · AUTOMATION</li>
+        <li data-tool="record-test" tabindex="0">
+          <span class="icon"><svg class="svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="1" y="6" width="15" height="12" rx="2"/></svg></span>
+          <span class="label">Record Test</span>
+        </li>
+        <li data-tool="settings" class="settings-tool-item" tabindex="0">
+          <span class="icon"><svg class="svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+          <span class="label">设置</span>
+        </li>
+      </ul>
+      <div class="sidebar-footer">
+        <span class="status-dot online"></span>
+        <span class="footer-text">SYS ONLINE · v0.1.0</span>
+      </div>
+    </nav>
+    <main id="content">
+      <!-- Tool panels injected here -->
+    </main>
+  </div>
+  <div id="toast-container" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+/* Request 工具：布局精修 */
+
+.request-tool {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  height: auto;
+  overflow: visible;
+}
+
+.request-tool .section-header h3 {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-2);
+}
+
+.curl-section,
+.request-section { padding: 16px; }
+
+.curl-input-row textarea {
+  min-height: 80px;
+  background: var(--surface-inset);
+  font-size: 12px;
+  margin-bottom: 0;
+}
+.curl-actions { justify-content: flex-end; }
+.curl-actions button { margin-bottom: 0; }
+
+/* 方法 + URL + 发送 */
+.method-url-row { align-items: stretch; }
+.method-url-row button { margin: 0; flex-shrink: 0; }
+.method-select {
+  width: 120px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--accent);
+}
+.url-input {
+  font-family: var(--font-mono);
+  background: var(--surface-inset);
+}
+.url-input:hover { border-color: var(--border-2); }
+.url-input:focus {
+  border-color: var(--border-accent);
+  box-shadow: var(--focus-ring);
+}
+
+/* 折叠区域 */
+.collapsible-section {
+  border: 1px solid var(--border-1);
+  border-radius: var(--radius-m);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.collapse-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  color: var(--text-1);
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.collapse-header:hover { background: var(--surface-3); }
+.collapse-icon {
+  display: flex;
+  color: var(--text-3);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.collapse-icon.rotated { transform: rotate(-90deg); }
+.collapse-title {
+  flex: 1;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.collapse-count {
+  color: var(--text-3);
+  font-size: 12px;
+  font-family: var(--font-mono);
+}
+.collapsible-content {
+  border-top: 1px solid var(--border-1);
+  padding: 16px;
+}
+.collapsible-content.collapsed { border-top: none; }
+
+/* KV 行 */
+.kv-key,
+.kv-value {
+  background: var(--surface-inset);
+  border: 1px solid var(--border-1);
+  border-radius: var(--radius-s);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-1);
+  padding: 8px 12px;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.kv-key:hover, .kv-value:hover { border-color: var(--border-2); }
+.kv-key:focus, .kv-value:focus {
+  outline: none;
+  border-color: var(--border-accent);
+  box-shadow: var(--focus-ring);
+}
+.kv-row .btn-remove { margin: 0; display: flex; align-items: center; justify-content: center; }
+
+.body-input { width: 100%; margin-bottom: 0; }
+
+/* 响应区 */
+.response-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-1);
+}
+.response-meta { font-family: var(--font-mono); font-size: 13px; }
+.response-meta .status-success,
+.response-meta .status-error {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.response-tabs,
+.request-tabs { border-bottom: 1px solid var(--border-1); }
+.tab-btn,
+.response-tab-btn {
+  padding: 8px 16px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-3);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.tab-btn:hover,
+.response-tab-btn:hover { color: var(--text-1); }
+.tab-btn.active,
+.response-tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.response-body,
+.response-headers { min-height: 120px; }
+
+/* 响应骨架屏 */
+.response-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: var(--surface-inset);
+  border: 1px solid var(--border-1);
+  border-radius: var(--radius-m);
+}
+.response-skeleton .sk-line { height: 12px; width: 60%; }
+.response-skeleton .sk-line.short { width: 35%; }
+.response-skeleton .sk-block { height: 120px; }

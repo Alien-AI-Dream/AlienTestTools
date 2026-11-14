@@ -1,0 +1,112 @@
+{
+  "name": "alientesttools",
+  "version": "0.1.0",
+  "description": "Offline desktop test toolkit: JSON formatter/compare, text diff, HTTP client, Fiddler capture & mock, Playwright recording",
+  "main": "src/main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:portable": "electron-builder --win portable",
+    "build:nsis": "electron-builder --win nsis"
+  },
+  "author": "AlienTestTools",
+  "license": "MIT",
+  "devDependencies": {
+    "@electron/notarize": "^3.1.2",
+    "electron": "^44.6.0",
+    "electron-builder": "^24.9.1"
+  },
+  "dependencies": {
+    "diff": "^5.2.0",
+    "jsondiffpatch": "^0.4.1"
+  },
+  "build": {
+    "appId": "com.alientesttools.app",
+    "productName": "AlienTestTools",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "asar": true,
+    "afterSign": "build/notarize.js",
+    "files": [
+      "src/**/*",
+      "package.json",
+      "assets/icon.ico",
+      "assets/icon.icns",
+      "assets/icon.png"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "artifactName": "AlienTestTools-Setup-${version}.${ext}",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "AlienTestTools-${version}-Portable.${ext}"
+    },
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "assets/icon.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "notarize": false
+    },
+    "dmg": {
+      "artifactName": "AlienTestTools-${version}-${arch}.${ext}",
+      "title": "${productName} ${version}",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 140,
+          "y": 180,
+          "type": "file"
+        },
+        {
+          "x": 400,
+          "y": 180,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    }
+  }
+}

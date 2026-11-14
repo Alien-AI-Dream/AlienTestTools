@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Browser Test - JSON Formatter</title>
+  <style>
+    body { font-family: monospace; padding: 20px; background: #1e1e1e; color: #fff; }
+    textarea { width: 100%; height: 200px; font-family: monospace; background: #2d2d2d; color: #fff; border: 1px solid #444; padding: 10px; }
+    button { padding: 10px 20px; margin: 10px 5px 10px 0; background: #0078d4; color: #fff; border: none; cursor: pointer; }
+    button:hover { background: #106ebe; }
+    .error { color: #f48771; }
+    .success { color: #89d185; }
+  </style>
+</head>
+<body>
+  <h2>JSON Formatter Test (Browser Fallback)</h2>
+  <textarea id="input" placeholder="输入 JSON..."></textarea>
+  <div>
+    <button onclick="testFormat()">格式化</button>
+    <button onclick="testMinify()">压缩</button>
+    <button onclick="testValidate()">校验</button>
+  </div>
+  <h3>输出：</h3>
+  <pre id="output" style="background: #2d2d2d; padding: 10px; border: 1px solid #444;"></pre>
+
+  <script>
+    // 模拟 alienAPI（浏览器环境）
+    window.alienAPI = {
+      formatJSON: async (input, indent = 2) => {
+        const parsed = JSON.parse(input);
+        return JSON.stringify(parsed, null, indent);
+      },
+      minifyJSON: async (input) => {
+        const parsed = JSON.parse(input);
+        return JSON.stringify(parsed);
+      },
+      validateJSON: async (input) => {
+        JSON.parse(input);
+        return true;
+      }
+    };
+
+    console.log('alienAPI 已注入:', window.alienAPI);
+
+    async function testFormat() {
+      const input = document.getElementById('input').value;
+      const output = document.getElementById('output');
+      try {
+        const result = await window.alienAPI.formatJSON(input);
+        output.textContent = result;
+        output.className = 'success';
+      } catch (err) {
+        output.textContent = '错误: ' + err.message;
+        output.className = 'error';
+      }
+    }
+
+    async function testMinify() {
+      const input = document.getElementById('input').value;
+      const output = document.getElementById('output');
+      try {
+        const result = await window.alienAPI.minifyJSON(input);
+        output.textContent = result;
+        output.className = 'success';
+      } catch (err) {
+        output.textContent = '错误: ' + err.message;
+        output.className = 'error';
+      }
+    }
+
+    async function testValidate() {
+      const input = document.getElementById('input').value;
+      const output = document.getElementById('output');
+      try {
+        await window.alienAPI.validateJSON(input);
+        output.textContent = '✓ JSON 格式正确';
+        output.className = 'success';
+      } catch (err) {
+        output.textContent = '✗ ' + err.message;
+        output.className = 'error';
+      }
+    }
+
+    // 自动填充测试数据
+    document.getElementById('input').value = JSON.stringify({
+      "env": {
+        "ANTHROPIC_BASE_URL": "https://openrouter.ai/api",
+        "ANTHROPIC_MODEL": "anthropic/claude-sonnet-4.6"
+      },
+      "model": "opus"
+    });
+  </script>
+</body>
+</html>

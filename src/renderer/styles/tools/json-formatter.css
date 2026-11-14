@@ -1,0 +1,22 @@
+/* JSON 格式化：布局与分区标签 */
+
+.formatter-side h3,
+.output-header h3 {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-3);
+  height: 22px;
+  line-height: 22px;
+  margin: 0 0 8px;
+}
+
+.formatter-side textarea {
+  background: var(--surface-inset);
+  min-height: 400px;
+}
+
+.output-wrapper { min-height: 400px; }
+
+#json-formatter-panel .output-header { margin-bottom: 8px; }

@@ -1,0 +1,255 @@
+/* ============================================================
+   外壳：任务导航栏 / 内容区 / 工具头部 / 视图过渡 / 骨架屏
+   ============================================================ */
+
+/* ---------- 侧边栏 ---------- */
+#sidebar {
+  width: var(--sidebar-w);
+  background: linear-gradient(180deg, var(--surface-1) 0%, var(--surface-0) 100%);
+  border-right: 1px solid var(--border-1);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 16px;
+  border-bottom: 1px solid var(--border-1);
+}
+.logo-mark { flex-shrink: 0; }
+.logo-mark .logo-head {
+  stroke: var(--accent);
+  filter: drop-shadow(0 0 5px rgba(var(--accent-rgb), 0.45));
+}
+.logo-mark .logo-eye { fill: var(--accent-2); }
+[data-theme="light"] .logo-mark .logo-head { filter: none; }
+
+.brand-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.app-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-1);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.app-subtitle {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+/* ---------- 导航 ---------- */
+#tool-list {
+  list-style: none;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+.nav-group-label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--text-3);
+  padding: 14px 12px 6px;
+  cursor: default;
+  user-select: none;
+}
+.nav-group-label:hover { background: none; transform: none; }
+
+#tool-list li[data-tool] {
+  position: relative;
+  padding: 9px 12px;
+  border-radius: var(--radius-s);
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--text-2);
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+#tool-list li[data-tool]:hover {
+  background: var(--surface-2);
+  color: var(--text-1);
+  transform: translateX(2px);
+}
+#tool-list li[data-tool]:active { transform: translateX(2px) scale(0.98); }
+#tool-list li[data-tool].active {
+  background: rgba(var(--accent-rgb), 0.10);
+  border-color: rgba(var(--accent-rgb), 0.18);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: var(--glow-accent);
+}
+#tool-list li[data-tool].active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.6);
+}
+#tool-list li .icon {
+  display: flex;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+#tool-list li .icon .svg-icon { display: block; }
+#tool-list li .label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.settings-tool-item { margin-top: auto; }
+
+/* ---------- 侧边栏底部状态 ---------- */
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-1);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--text-3);
+  user-select: none;
+}
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  flex-shrink: 0;
+}
+.status-dot.online { animation: pulse-dot 2s var(--ease-out) infinite; }
+
+/* ---------- 内容区 ---------- */
+#content {
+  flex: 1;
+  overflow: auto;
+  padding: var(--space-5);
+  scrollbar-gutter: stable;
+  position: relative;
+}
+
+/* ---------- 工具头部模式 ---------- */
+.tool-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: var(--space-5);
+}
+.tool-header .tool-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-m);
+  background: rgba(var(--accent-rgb), 0.10);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
+  color: var(--accent);
+  box-shadow: var(--glow-accent);
+  flex-shrink: 0;
+}
+.tool-header .tool-title-wrap { min-width: 0; }
+.tool-header h2 {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-1);
+  margin: 0;
+  line-height: 1.2;
+}
+.tool-header .tool-subtitle {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: 3px;
+}
+.tool-header .tool-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.tool-header .tool-actions button { margin: 0; }
+
+/* ---------- 视图过渡 ---------- */
+#content.view-leave > * {
+  animation: view-out var(--dur-fast) var(--ease-in-out) both;
+}
+@keyframes view-out {
+  to { opacity: 0; transform: translateY(-6px); }
+}
+.reveal-item {
+  animation: rise-in var(--dur-reveal) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger-step));
+}
+
+/* ---------- 骨架屏 ---------- */
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: var(--radius-m);
+}
+.tool-skeleton { display: flex; flex-direction: column; gap: 16px; }
+.tool-skeleton .sk-header { height: 40px; width: 280px; }
+.tool-skeleton .sk-line { height: 14px; width: 42%; }
+.tool-skeleton .sk-panes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.tool-skeleton .sk-pane { height: 380px; }
+
+/* ---------- 致命错误横幅 ---------- */
+.fatal-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--danger);
+  color: #fff;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---------- 窄窗口回退 ---------- */
+@media (max-width: 980px) {
+  .formatter-container,
+  .compare-container,
+  .tool-skeleton .sk-panes {
+    grid-template-columns: 1fr;
+  }
+}

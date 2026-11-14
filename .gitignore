@@ -1,0 +1,28 @@
+# 依赖（CI 用 npm ci 从 package-lock.json 还原）
+node_modules/
+
+# 构建产物（electron-builder 输出，单包约 100MB，不入库）
+dist/
+
+# 运行时数据与日志（便携版 data 目录、preload 调试日志）
+data/
+logs/
+preload-debug.log
+*.log
+
+# 编辑器历史与陈旧副本（非源码，仅本地留存）
+.history/
+archive/
+
+# 本地配置与密钥
+.env
+.env.*
+*.local
+
+# 操作系统 / 编辑器杂项
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+npm-debug.log*
