@@ -30,15 +30,43 @@ jobs:
 
       - run: npm ci
 
+      # 可选签名/公证凭证：secret 未配置时不能注入空字符串——electron-builder 会把空 CSC_LINK
+      # 当作证书路径解析而报错；仅在非空时写入环境，缺凭证则产出未签名包（见 docs/BUILD-INSTRUCTIONS.md）
+      - name: Configure signing credentials
+        shell: bash
+        env:
+          SECRET_CSC_LINK: ${{ secrets.CSC_LINK }}
+          SECRET_CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          SECRET_APPLE_ID: ${{ secrets.APPLE_ID }}
+          SECRET_APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          SECRET_APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [ -n "$SECRET_CSC_LINK" ]; then
+            {
+              echo "CSC_LINK<<__ATT_EOF__"
+              echo "$SECRET_CSC_LINK"
+              echo "__ATT_EOF__"
+              echo "CSC_KEY_PASSWORD<<__ATT_EOF__"
+              echo "$SECRET_CSC_KEY_PASSWORD"
+              echo "__ATT_EOF__"
+            } >> "$GITHUB_ENV"
+          fi
+          if [ -n "$SECRET_APPLE_ID" ]; then
+            {
+              echo "APPLE_ID<<__ATT_EOF__"
+              echo "$SECRET_APPLE_ID"
+              echo "__ATT_EOF__"
+              echo "APPLE_APP_SPECIFIC_PASSWORD<<__ATT_EOF__"
+              echo "$SECRET_APPLE_APP_SPECIFIC_PASSWORD"
+              echo "__ATT_EOF__"
+              echo "APPLE_TEAM_ID<<__ATT_EOF__"
+              echo "$SECRET_APPLE_TEAM_ID"
+              echo "__ATT_EOF__"
+            } >> "$GITHUB_ENV"
+          fi
+
       - name: Build installers
         run: npm run ${{ matrix.script }}
-        env:
-          # 可选签名/公证凭证：未配置时产出未签名包（macOS 需手动放行，见 docs/BUILD-INSTRUCTIONS.md）
-          CSC_LINK: ${{ secrets.CSC_LINK }}
-          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
-          APPLE_ID: ${{ secrets.APPLE_ID }}
-          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
 
       - uses: actions/upload-artifact@v4
         with:
