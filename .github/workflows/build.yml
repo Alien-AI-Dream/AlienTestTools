@@ -15,7 +15,8 @@ jobs:
             script: build:win
             artifact: windows-installers
             path: dist/*.exe
-          - os: macos-latest
+          # macos-latest 已升到 macOS 26，dmg-builder 的 Python 别名脚本在其上 statfs 报 ENOENT；固定 macos-15
+          - os: macos-15
             script: build:mac
             artifact: macos-installers
             path: dist/*.dmg
@@ -66,7 +67,8 @@ jobs:
           fi
 
       - name: Build installers
-        run: npm run ${{ matrix.script }}
+        # CI 只产出 artifact，不发布 release（否则 electron-builder 检测 CI 后查询 draft release 需要 GH_TOKEN）
+        run: npm run ${{ matrix.script }} -- --publish never
 
       - uses: actions/upload-artifact@v4
         with:

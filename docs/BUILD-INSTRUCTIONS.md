@@ -45,7 +45,7 @@ node assets/generate-icons.js   # 由 assets/icon.svg 生成 png/icns/ico
 
 ## CI 一次产出双平台（推荐）
 
-`.github/workflows/build.yml`：`windows-latest` + `macos-latest` 矩阵，Node 22，`npm ci` 后分别执行 `build:win` / `build:mac`，产物上传为 `windows-installers` / `macos-installers`。
+`.github/workflows/build.yml`：`windows-latest` + `macos-15` 矩阵（macos-latest 已升至 macOS 26，与 electron-builder 24 的 DMG 脚本不兼容，故固定 macos-15），Node 22，`npm ci` 后分别执行 `build:win` / `build:mac`（`--publish never`，只产 artifact 不发 release），产物上传为 `windows-installers` / `macos-installers`。
 
 触发方式：
 - Actions 页面手动运行（workflow_dispatch）
