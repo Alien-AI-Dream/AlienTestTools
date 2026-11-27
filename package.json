@@ -1,6 +1,6 @@
 {
   "name": "alientesttools",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Offline desktop test toolkit: JSON formatter/compare, text & code diff, HTTP client, Fiddler capture & mock, Playwright recording",
   "main": "src/main/index.js",
   "scripts": {
