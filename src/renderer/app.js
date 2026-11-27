@@ -20,6 +20,7 @@ const tools = {
   'json-formatter': () => import('./tools/json-formatter/formatter.js'),
   'json-compare': () => import('./tools/json-compare/compare.js'),
   'string-compare': () => import('./tools/string-compare/compare.js'),
+  'code-compare': () => import('./tools/code-compare/compare.js'),
   'request': () => import('./tools/request/request.js'),
   'fiddler': () => import('./tools/fiddler/fiddler.js'),
   'record-test': () => import('./tools/record-test/record-test.js'),
@@ -109,15 +110,16 @@ sidebar.addEventListener('keydown', (e) => {
   if (name && name !== currentTool) activateTool(name);
 });
 
-// Keyboard shortcut: Ctrl+1..7
+// Keyboard shortcut: Ctrl+1..8
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey && e.key === '1') activateTool('json-formatter');
   if (e.ctrlKey && e.key === '2') activateTool('json-compare');
   if (e.ctrlKey && e.key === '3') activateTool('string-compare');
-  if (e.ctrlKey && e.key === '4') activateTool('request');
-  if (e.ctrlKey && e.key === '5') activateTool('fiddler');
-  if (e.ctrlKey && e.key === '6') activateTool('record-test');
-  if (e.ctrlKey && e.key === '7') activateTool('settings');
+  if (e.ctrlKey && e.key === '4') activateTool('code-compare');
+  if (e.ctrlKey && e.key === '5') activateTool('request');
+  if (e.ctrlKey && e.key === '6') activateTool('fiddler');
+  if (e.ctrlKey && e.key === '7') activateTool('record-test');
+  if (e.ctrlKey && e.key === '8') activateTool('settings');
 });
 
 // Boot - 先加载主题，再激活工具

@@ -2,6 +2,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 const fs = require('fs');
 const path = require('path');
 const { installFetchInterceptor, matchFiddlerRule, normalizeJsonBody } = require('./shared/fiddler-runtime.js');
+const { buildCodeDiff } = require('./shared/code-diff.js');
 
 // 写入日志文件以便调试（仅开发环境；打包后不再向 cwd 写日志）
 const isDev = Boolean(process.defaultApp);
@@ -201,6 +202,15 @@ try {
         }
 
         return { success: true, changes };
+      } catch (err) {
+        return { success: false, error: err.message };
+      }
+    },
+
+    codeDiff: (left, right, options = {}) => {
+      log('[preload] codeDiff called');
+      try {
+        return { success: true, ...buildCodeDiff(left, right, options) };
       } catch (err) {
         return { success: false, error: err.message };
       }

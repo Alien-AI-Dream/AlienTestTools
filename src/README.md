@@ -11,6 +11,7 @@
 
 ## Tool modules
 
+- `code-compare`
 - `fiddler`
 - `json-compare`
 - `json-formatter`
