@@ -62,9 +62,9 @@ export default {
           ${logoMark(40)}
           <div class="about-text">
             <strong>AlienTestTools</strong>
-            <span class="pill">v0.1.0</span>
+            <span class="pill">v0.2.0</span>
             <span class="pill offline">离线运行 · OFFLINE</span><br>
-            便携式 Windows 测试工具包<br>
+            离线桌面测试工具包 · Windows / macOS<br>
             <span class="about-muted">Powered by Alien</span>
           </div>
         </div>
